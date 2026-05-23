@@ -5,7 +5,6 @@ import { useReducer, useCallback } from 'react';
 import {
   GameState,
   GameAction,
-  Board,
   Move,
   GameMode,
   GameStatus,
