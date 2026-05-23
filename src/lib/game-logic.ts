@@ -1,4 +1,4 @@
-import { Board, CellValue, Move } from './types';
+import { Board, Move } from './types';
 
 const BOARD_SIZE = 15;
 const WIN_COUNT = 5;
