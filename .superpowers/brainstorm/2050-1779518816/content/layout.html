@@ -1,0 +1,146 @@
+<h2>单页面布局方案</h2>
+<p class="subtitle">桌面端优先，下方有移动端折叠示意</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>经典三栏</h3>
+      <p>左：模式/操作控件 · 中：棋盘 · 右：棋步列表</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>棋盘居中 + 可折叠侧边栏</h3>
+      <p>棋盘绝对居中，顶部工具栏，右侧棋步面板可收起，视觉重心最集中</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>棋盘居左 + 右侧面板</h3>
+      <p>棋盘固定左侧，右侧面板包含模式切换、棋步、操作按钮，紧凑高效</p>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top: 36px;">桌面端对比</h3>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">方案 A — 经典三栏</div>
+    <div class="mockup-body" style="padding:12px">
+      <div style="display:flex;gap:12px;min-height:260px">
+        <div style="width:120px;background:#f1f5f9;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px">
+          <div style="background:#e2e8f0;padding:6px;border-radius:4px;text-align:center;font-size:11px;font-weight:600">⚫ 玩家</div>
+          <div class="placeholder" style="font-size:10px;margin:4px 0">模式：AI</div>
+          <div class="mock-button" style="display:block;text-align:center;margin:2px 0;font-size:10px">悔棋</div>
+          <div class="mock-button" style="display:block;text-align:center;margin:2px 0;font-size:10px">重置</div>
+          <div class="mock-button" style="display:block;text-align:center;margin:2px 0;font-size:10px">收藏</div>
+          <div style="margin-top:auto">
+            <div class="placeholder" style="font-size:10px">胜率: —</div>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;background:#fefce8;border-radius:8px;border:2px solid #ca8a04">
+          <div style="text-align:center;font-size:13px;color:#a16207">15×15 棋盘</div>
+        </div>
+        <div style="width:150px;background:#f1f5f9;border-radius:8px;padding:10px;display:flex;flex-direction:column">
+          <div style="font-weight:600;font-size:11px;margin-bottom:6px">棋步记录</div>
+          <div style="font-size:9px;color:#64748b;flex:1;overflow:hidden">
+            <div>1. ⚫ H8</div><div>2. ⚪ H7</div><div>3. ⚫ G9</div>
+            <div>4. ⚪ I7</div><div>5. ⚫ F10</div>
+            <div style="color:#94a3b8">...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">方案 B — 居中棋盘 + 可折叠</div>
+    <div class="mockup-body" style="padding:12px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:260px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:10px;font-weight:600">双人</span>
+          <span style="background:#e2e8f0;padding:2px 8px;border-radius:10px;font-size:10px">AI ✓</span>
+          <span style="font-size:10px">⚫ 你的回合</span>
+        </div>
+        <div style="width:220px;height:220px;background:#fefce8;border-radius:8px;border:2px solid #ca8a04;display:flex;align-items:center;justify-content:center">
+          <span style="font-size:13px;color:#a16207">15×15 棋盘</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div class="mock-button" style="font-size:10px">悔棋</div>
+          <div class="mock-button" style="font-size:10px">重置</div>
+          <div class="mock-button" style="font-size:10px">收藏</div>
+        </div>
+        <div style="width:100%;max-width:360px;background:#f8fafc;border-radius:4px;padding:6px;font-size:9px;color:#64748b;text-align:center;border:1px dashed #cbd5e1">
+          棋步面板 ← 点击展开
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">方案 C — 左侧棋盘 + 右侧面板</div>
+    <div class="mockup-body" style="padding:12px">
+      <div style="display:flex;gap:12px;min-height:260px">
+        <div style="width:220px;height:220px;background:#fefce8;border-radius:8px;border:2px solid #ca8a04;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <span style="font-size:13px;color:#a16207">15×15 棋盘</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <div style="background:#f1f5f9;border-radius:8px;padding:8px">
+            <div style="font-size:10px;font-weight:600;margin-bottom:4px">模式</div>
+            <div style="display:flex;gap:4px">
+              <span style="background:#e2e8f0;padding:2px 8px;border-radius:10px;font-size:9px">双人</span>
+              <span style="background:#0f172a;color:#fff;padding:2px 8px;border-radius:10px;font-size:9px">AI ✓</span>
+            </div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:8px;padding:8px;flex:1;display:flex;flex-direction:column">
+            <div style="font-size:10px;font-weight:600;margin-bottom:4px">棋步记录</div>
+            <div style="font-size:9px;color:#64748b;flex:1">1. ⚫ H8  2. ⚪ H7<br>3. ⚫ G9  4. ⚪ I7</div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <div class="mock-button" style="flex:1;font-size:9px;text-align:center">悔棋</div>
+            <div class="mock-button" style="flex:1;font-size:9px;text-align:center">重置</div>
+            <div class="mock-button" style="flex:1;font-size:9px;text-align:center">收藏</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top: 24px;">移动端自适应</h3>
+<p class="subtitle">所有方案在手机上都切换为棋盘在上、控制在下的纵向布局</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">手机：棋盘优先</div>
+    <div class="mockup-body" style="padding:10px;width:180px;margin:0 auto">
+      <div style="text-align:center;font-size:10px;font-weight:600;margin-bottom:6px">⚫ 你的回合 · AI模式</div>
+      <div style="width:150px;height:150px;background:#fefce8;border-radius:6px;border:2px solid #ca8a04;margin:0 auto;display:flex;align-items:center;justify-content:center">
+        <span style="font-size:11px;color:#a16207">棋盘</span>
+      </div>
+      <div style="display:flex;gap:4px;margin-top:6px;justify-content:center">
+        <div class="mock-button" style="font-size:9px">悔棋</div>
+        <div class="mock-button" style="font-size:9px">重置</div>
+        <div class="mock-button" style="font-size:9px">收藏</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:4px;padding:6px;margin-top:6px;font-size:9px;color:#64748b;text-align:center;border:1px dashed #cbd5e1">
+        棋步面板 ↑ 上滑展开
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">手机：底部 Tab</div>
+    <div class="mockup-body" style="padding:10px;width:180px;margin:0 auto">
+      <div style="width:150px;height:170px;background:#fefce8;border-radius:6px;border:2px solid #ca8a04;margin:0 auto;display:flex;align-items:center;justify-content:center">
+        <span style="font-size:11px;color:#a16207">棋盘</span>
+      </div>
+      <div style="display:flex;gap:0;margin-top:4px;background:#f1f5f9;border-radius:6px;overflow:hidden">
+        <div style="flex:1;text-align:center;padding:6px;font-size:9px;background:#e2e8f0">棋步</div>
+        <div style="flex:1;text-align:center;padding:6px;font-size:9px">操作</div>
+        <div style="flex:1;text-align:center;padding:6px;font-size:9px">历史</div>
+      </div>
+    </div>
+  </div>
+</div>
