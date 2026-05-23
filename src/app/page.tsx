@@ -60,6 +60,11 @@ export default function Home() {
     setSavedGames(loadSavedGames());
   }, []);
 
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 2500);
+  }, []);
+
   // Trigger AI move
   useEffect(() => {
     if (
@@ -112,12 +117,8 @@ export default function Home() {
     state.moves,
     placePiece,
     setAiThinking,
+    showToast,
   ]);
-
-  const showToast = useCallback((msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(null), 2500);
-  }, []);
 
   const handleCellClick = useCallback(
     (row: number, col: number) => {
